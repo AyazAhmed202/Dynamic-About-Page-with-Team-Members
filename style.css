@@ -1,27 +1,8 @@
-      *,
-      *::before,
-      *::after {
+     *{
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
-      /* :root {
-        /* --bg: #0a0a0f; */
-        /* --bg2: #111118; */
-        /* --bg3: #1a1a24; */
-        /* --surface: #1e1e2e;
-        --surface2: #252535; */
-        /* --accent: #7c6af7; */
-        /* --accent2: #b89af8; */
-        /* --text: #e8e6f0; */
-        /* --muted: #8884a0; */
-        /* --border: #2e2e44; */
-        /* --green: #4ade80;   */
-        /* --red: #f87171; */
-        /* --amber: #fbbf24; */
-        /* --radius: 12px; */
-        /* --radius-sm: 8px; */
-      /* } */
       body {
         font-family: "DM Sans", sans-serif;
         background: #0a0a0f;
