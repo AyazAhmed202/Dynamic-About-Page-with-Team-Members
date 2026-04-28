@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>NexaCore — About Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Nexa<span>Core</span></div>
+      <ul>
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#admin">Admin</a></li>
+      </ul>
+      <button class="nav-btn" onclick="openAddModal()">+ Add Member</button>
+    </nav>
+
+    <div class="hero" id="about">
+      <div class="badge">
+        <span class="dot"></span> Est. 2019 · San Francisco
+      </div>
+      <h1>We build <em>software</em><br />that shapes tomorrow</h1>
+      <p>
+        NexaCore is a product-driven engineering studio. We design, build, and
+        scale digital experiences that matter — for startups and enterprises
+        alike.
+      </p>
+      <div class="hero-cta">
+        <button
+          class="btn-primary"
+          onclick="
+            document
+              .getElementById('team')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          Meet the Team
+        </button>
+        <button class="btn-outline">View Our Work</button>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">48+</div>
+          <div class="stat-label">Products Shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Countries</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">99%</div>
+          <div class="stat-label">Client Retention</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6yr</div>
+          <div class="stat-label">In Business</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="mission">
+      <div class="section-header">
+        <div class="section-tag">Our Foundation</div>
+        <h2>Mission & Vision</h2>
+        <p>
+          Guided by curiosity, driven by craft — we build with intention and
+          ship with pride.
+        </p>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="icon-box">🎯</div>
+          <h3>Our Mission</h3>
+          <p>
+            Empower businesses through thoughtful technology. We believe great
+            software is both functional and beautiful — built by teams who care
+            deeply about craft.
+          </p>
+        </div>
+        <div class="mission-card">
+          <div class="icon-box">🔭</div>
+          <h3>Our Vision</h3>
+          <p>
+            A world where every product interaction feels effortless. We work
+            toward interfaces that disappear — leaving only the value they
+            deliver.
+          </p>
+        </div>
+        <div class="mission-card">
+          <div class="icon-box">⚡</div>
+          <h3>What We Do</h3>
+          <p>
+            Full-stack product engineering: UX research, design systems,
+            scalable backends, mobile apps, and the DevOps to keep it all
+            running smoothly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="section-header">
+        <div class="section-tag">The People</div>
+        <h2>Meet Our Team</h2>
+        <p>Diverse minds, shared values. Here's who makes NexaCore tick.</p>
+      </div>
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by name..."
+            oninput="filterTeam()"
+          />
+        </div>
+        <div class="filter-wrap" id="filterBtns"></div>
+      </div>
+      <div class="team-grid" id="teamGrid"></div>
+    </section>
+
+    <div class="admin-panel" id="admin">
+      <div class="admin-header">
+        <div>
+          <div class="admin-title">Admin Panel</div>
+          <div class="admin-sub">
+            Manage team members — add, edit, or remove
+          </div>
+        </div>
+        <button class="btn-primary" onclick="openAddModal()">
+          + Add New Member
+        </button>
+      </div>
+      <div id="adminTable"></div>
+    </div>
+
+    <footer>
+      <strong>NexaCore Inc.</strong> · 🇦🇪 Built with passion in Dubai, UAE  ·  © 2026 All rights reserved
+    </footer>
+
+    <div class="modal-backdrop" id="formModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title" id="modalTitle">Add Team Member</div>
+          <button class="close-btn" onclick="closeModal('formModal')">✕</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>Full Name *</label
+            ><input id="f_name" placeholder="Enter name" />
+          </div>
+          <div class="form-row">
+            <label>Role *</label>
+            <select id="f_role">
+              <option value="">Select role...</option>
+              <option>Developer</option>
+              <option>Designer</option>
+              <option>Manager</option>
+              <option>Marketing</option>
+              <option>DevOps</option>
+              <option>Data Scientist</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Profile Image URL</label
+          ><input
+            id="f_img"
+            placeholder="https://... (leave blank for initials)"
+          />
+        </div>
+        <div class="form-row">
+          <label>Bio</label
+          ><textarea
+            id="f_bio"
+            placeholder="Short bio about this team member..."
+          ></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>LinkedIn URL</label
+            ><input id="f_linkedin" placeholder="https://linkedin.com/in/..." />
+          </div>
+          <div class="form-row">
+            <label>GitHub URL</label
+            ><input id="f_github" placeholder="https://github.com/..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal('formModal')">
+            Cancel
+          </button>
+          <button class="btn-save" onclick="saveMember()">Save Member</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="profileModal">
+      <div class="modal profile-modal">
+        <div class="modal-header">
+          <div></div>
+          <button class="close-btn" onclick="closeModal('profileModal')">
+            ✕
+          </button>
+        </div>
+        <div id="profileContent"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+
+
+
+
+
+
+
+    <script src="script.js"></script>
+  </body>
+</html>
